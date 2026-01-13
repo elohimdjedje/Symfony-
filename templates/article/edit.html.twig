@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'article{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<h2>Modifier l'article : {{ article.titre }}</h2>
+
+    {{ form(form) }}
+
+<p>
+    <a href="{{ path('article_show', {'id': article.id}) }}">Retour à l'article</a>
+    |
+    <a href="{{ path('article_index') }}">Retour à la liste</a>
+</p>
+
+{% endblock %}

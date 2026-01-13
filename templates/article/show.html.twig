@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.titre }}{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>{{ article.titre }}</h1>
+        <p><small>Créé le : {{ article.dateCreation|date('d/m/Y à H:i') }}</small></p>
+        
+        <hr>
+
+        <div>
+            {{ article.contenu }}
+        </div>
+
+        <hr>
+
+        <div style="margin-top: 20px;">
+            <a href="{{ path('article_edit', {'id': article.id}) }}" class="btn btn-warning">✏️ Modifier</a>
+            
+            <form action="{{ path('article_delete', {'id': article.id}) }}" method="post" style="display: inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ article.id) }}">
+                <button type="submit" class="btn btn-danger">🗑️ Supprimer</button>
+            </form>
+        </div>
+
+        <p style="margin-top: 20px;">
+            <a href="{{ path('article_index') }}" class="btn btn-primary">← Retour à la liste</a>
+        </p>
+    </div>
+{% endblock %}
